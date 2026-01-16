@@ -95,6 +95,9 @@ if "advanced_agent" not in st.session_state:
 if "use_advanced_agent" not in st.session_state:
     st.session_state.use_advanced_agent = False
 
+if "api_key" not in st.session_state:
+    st.session_state.api_key = None
+
 
 # ==========================================
 # HELPER FUNCTIONS
@@ -117,10 +120,16 @@ def initialize_vector_store():
 
 def check_api_key():
     """Check if API key is configured."""
+    # First check session state (user input)
+    if "api_key" in st.session_state and st.session_state.api_key:
+        return True, st.session_state.api_key
+    
+    # Then check environment variable
     api_key = get_env("GROQ_API_KEY")
-    if not api_key:
-        return False, "GROQ_API_KEY"
-    return True, None
+    if api_key:
+        return True, api_key
+    
+    return False, None
 
 
 def format_sources(docs):
@@ -151,15 +160,44 @@ def format_sources(docs):
 with st.sidebar:
     st.title("⚙️ Settings")
     
-    # API Key Check
-    api_configured, missing_key = check_api_key()
+    # API Key Input Section
+    st.subheader("🔑 API Configuration")
+    
+    # Check if API key exists
+    api_configured, api_key_value = check_api_key()
+    
     if not api_configured:
-        st.error(f"⚠️ {missing_key} not configured!")
-        st.info("Add your API key to `.env` file:\n\n"
-                f"{missing_key}=your_key_here")
-        st.stop()
+        st.warning("⚠️ API Key Required")
+        st.info("Enter your Groq API key to use the RAG system")
+        
+        # API Key Input
+        api_key_input = st.text_input(
+            "Groq API Key",
+            type="password",
+            placeholder="gsk_your_api_key_here",
+            help="Get your free API key from https://console.groq.com/keys"
+        )
+        
+        if api_key_input:
+            # Save to session state
+            st.session_state.api_key = api_key_input
+            st.success("✅ API key saved!")
+            st.rerun()
+        else:
+            st.stop()
     else:
         st.success("✅ API key configured")
+        
+        # Show option to change key
+        if st.button("🔄 Change API Key", use_container_width=True):
+            if "api_key" in st.session_state:
+                del st.session_state.api_key
+            st.rerun()
+        
+        # Show key info (masked)
+        if "api_key" in st.session_state:
+            masked_key = st.session_state.api_key[:8] + "..." + st.session_state.api_key[-4:] if len(st.session_state.api_key) > 12 else "***"
+            st.caption(f"Key: {masked_key}")
     
     st.divider()
     
@@ -267,6 +305,26 @@ with st.sidebar:
 st.markdown('<p class="main-header">✨ RAG Gold</p>', unsafe_allow_html=True)
 st.markdown('<p class="sub-header">Retrieval-Augmented Generation System with Modern UI</p>', unsafe_allow_html=True)
 
+# Check if API key is configured
+api_configured, api_key_value = check_api_key()
+
+# If no API key, show welcome message
+if not api_configured:
+    st.info("👋 Welcome! Please enter your Groq API key in the sidebar to get started.")
+    st.markdown("""
+    ### Getting Started:
+    1. **Get your API key**: Visit [Groq Console](https://console.groq.com/keys) to get a free API key
+    2. **Enter API key**: Use the sidebar on the left to enter your key
+    3. **Start using**: Once configured, you can upload documents and start asking questions!
+    
+    ### Features:
+    - 📄 Multi-format document support (PDF, CSV, TXT, DOCX, JSON, HTML)
+    - 🤖 Advanced RAG Agent with conversational memory
+    - 💬 Interactive chat interface
+    - 📚 Source citation and document retrieval
+    """)
+    st.stop()
+
 # Tabs for different functionalities
 tab1, tab2, tab3 = st.tabs(["💬 Chat", "📤 Upload Documents", "📊 System Status"])
 
@@ -309,13 +367,17 @@ with tab1:
             if settings_changed:
                 with st.spinner("Initializing..."):
                     try:
+                        # Get API key from session state or env
+                        api_key = st.session_state.api_key or get_env("GROQ_API_KEY")
+                        
                         if st.session_state.use_advanced_agent:
                             st.session_state.advanced_agent = create_rag_agent(
                                 st.session_state.vector_store,
                                 k=k_retrieval,
                                 model=selected_model,
                                 temperature=temperature,
-                                enable_memory=True
+                                enable_memory=True,
+                                api_key=api_key
                             )
                             st.session_state.rag_pipeline = None  # Clear simple pipeline
                         else:
@@ -323,12 +385,15 @@ with tab1:
                                 st.session_state.vector_store,
                                 k=k_retrieval,
                                 model=selected_model,
-                                temperature=temperature
+                                temperature=temperature,
+                                api_key=api_key
                             )
                             st.session_state.advanced_agent = None  # Clear advanced agent
                         st.session_state.last_settings = current_settings
                     except Exception as e:
                         st.error(f"Error initializing: {e}")
+                        if "API key" in str(e) or "GROQ_API_KEY" in str(e):
+                            st.info("Please enter a valid API key in the sidebar")
             
             # Chat interface
             st.divider()

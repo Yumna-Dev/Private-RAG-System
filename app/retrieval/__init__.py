@@ -34,7 +34,8 @@ class RAGPipeline:
         vector_store: ChromaVectorStore,
         k: int = 4,
         model: str = "llama-3.1-70b-versatile",
-        temperature: float = 0.2
+        temperature: float = 0.2,
+        api_key: Optional[str] = None
     ):
         """
         Initialize RAG pipeline.
@@ -44,9 +45,10 @@ class RAGPipeline:
             k: Number of documents to retrieve
             model: Groq model
             temperature: Generation temperature
+            api_key: Groq API key (optional, uses .env)
         """
         self.retriever = create_retriever(vector_store, k=k)
-        self.generator = create_generator(model=model, temperature=temperature)
+        self.generator = create_generator(model=model, temperature=temperature, api_key=api_key)
         self.k = k
     
     def query(self, question: str, k: Optional[int] = None) -> str:
@@ -149,7 +151,8 @@ def create_rag_pipeline(
     vector_store: ChromaVectorStore,
     k: int = 4,
     model: str = "llama-3.1-70b-versatile",
-    temperature: float = 0.2
+    temperature: float = 0.2,
+    api_key: Optional[str] = None
 ) -> RAGPipeline:
     """
     Create complete RAG pipeline.
@@ -186,7 +189,8 @@ def create_rag_pipeline(
         vector_store=vector_store,
         k=k,
         model=model,
-        temperature=temperature
+        temperature=temperature,
+        api_key=api_key
     )
 
 
