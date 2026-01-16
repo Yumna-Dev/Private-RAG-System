@@ -1,0 +1,79 @@
+FOUNDATION KNOWLEDGE BASE
+HealthPlus Medical Store
+
+COMPANY INFORMATION
+===================
+Business Name: HealthPlus Medical Store
+Business Type: Retail Pharmacy and Medical Supply Store
+Industry: Healthcare and Pharmaceuticals
+Location: Multiple locations across the region
+
+OPERATING HOURS
+===============
+Monday to Friday: 8:00 AM - 8:00 PM
+Saturday: 9:00 AM - 6:00 PM
+Sunday: 10:00 AM - 4:00 PM
+Emergency Services: 24/7 on-call support available
+
+BUSINESS RULES
+==============
+1. All medicines must be stored according to manufacturer specifications
+2. Temperature-controlled storage required for certain medications
+3. Regular inventory audits must be conducted weekly
+4. Expired medicines must be removed immediately upon discovery
+5. Customer data privacy is strictly enforced
+6. All transactions must be recorded in the system
+
+INVENTORY MANAGEMENT
+====================
+- Expired medicines must be identified and removed within business hours
+- Inventory counts are performed daily
+- Low stock alerts are generated automatically
+- Supplier relationships are maintained with ABC Pharma, XYZ Pharmaceuticals, and MedSupply Co
+- First-in-first-out (FIFO) principle applies to medicine distribution
+
+PRIVACY & COMPLIANCE RULES
+==========================
+1. Customer data sharing with third parties is strictly prohibited
+2. All customer information is encrypted and stored securely
+3. Access to customer data is restricted to authorized personnel only
+4. Compliance with local drug authority regulations is mandatory
+5. Regular compliance audits are conducted quarterly
+6. Data breach protocols must be followed immediately if detected
+
+CUSTOMER SUPPORT POLICIES
+=========================
+- Customer complaints must be resolved within 24 hours
+- All complaints are logged and tracked
+- Escalation process exists for complex issues
+- Customer satisfaction surveys are conducted monthly
+- Refund and return policies are clearly communicated
+
+DATA SECURITY
+=============
+- All customer data must be stored in encrypted format
+- Access logs are maintained for all data access
+- Regular security audits are performed
+- Employee training on data protection is mandatory
+- Compliance with GDPR and local data protection laws
+
+SUPPLIER RELATIONSHIPS
+======================
+Primary Suppliers:
+- ABC Pharma: Analgesics and Antacids
+- XYZ Pharmaceuticals: Antibiotics and Cardiovascular medicines
+- MedSupply Co: Specialized medications
+
+Supplier agreements include:
+- Quality assurance requirements
+- Delivery schedules
+- Payment terms
+- Compliance certifications
+
+REGULATORY COMPLIANCE
+=====================
+- All medicines must comply with drug authority regulations
+- Regular inspections are conducted by health authorities
+- License renewals are managed proactively
+- Documentation for all medicines is maintained
+- Recall procedures are established and tested

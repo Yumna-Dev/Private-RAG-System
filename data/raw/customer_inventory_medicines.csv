@@ -1,0 +1,11 @@
+Medicine_ID,Medicine_Name,Category,Quantity,Expiry_Date,Supplier
+M001,Ibuprofen,Analgesic,150,2025-06-15,ABC Pharma
+M002,Amoxicillin,Antibiotic,80,2025-03-20,XYZ Pharmaceuticals
+M003,Paracetamol,Analgesic,200,2025-08-10,ABC Pharma
+M004,Ciprofloxacin,Antibiotic,45,2025-02-28,MedSupply Co
+M005,Aspirin,Analgesic,120,2025-09-05,ABC Pharma
+M006,Azithromycin,Antibiotic,60,2025-04-12,XYZ Pharmaceuticals
+M007,Metformin,Antidiabetic,90,2025-07-22,MedSupply Co
+M008,Omeprazole,Antacid,110,2025-05-30,ABC Pharma
+M009,Atorvastatin,Cardiovascular,75,2025-11-18,XYZ Pharmaceuticals
+M010,Lisinopril,Cardiovascular,85,2025-10-25,MedSupply Co

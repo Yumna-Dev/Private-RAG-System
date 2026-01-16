@@ -1,0 +1,23 @@
+[project]
+name = "rag-gold"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "chromadb>=1.4.0",
+    "langchain>=1.2.3",
+    "langchain-chroma>=1.1.0",
+    "langchain-community>=0.4.1",
+    "langchain-core>=1.2.7",
+    "langchain-google-genai>=4.2.0",
+    "langchain-groq>=1.1.1",
+    "langchain-huggingface>=1.2.0",
+    "lxml>=6.0.2",
+    "pypdf>=6.6.0",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.1",
+    "sentence-transformers>=5.2.0",
+    "streamlit>=1.52.2",
+]

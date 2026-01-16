@@ -1,0 +1,109 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 5 0 R
+>>
+>>
+>>
+endobj
+
+4 0 obj
+<<
+/Length 2000
+>>
+stream
+BT
+/F1 12 Tf
+100 700 Td
+(MacBook Company Policy) Tj
+0 -20 Td
+(Ownership Rules) Tj
+0 -20 Td
+(All MacBooks issued to employees remain the property of the company.) Tj
+0 -20 Td
+(Employees are granted use of the device for business purposes only.) Tj
+0 -20 Td
+(Ownership does not transfer to the employee at any time.) Tj
+0 -30 Td
+(Security Requirements) Tj
+0 -20 Td
+(FileVault encryption must be enabled on all company MacBooks.) Tj
+0 -20 Td
+(Strong passwords are mandatory with minimum 12 characters.) Tj
+0 -20 Td
+(Biometric authentication must be configured when available.) Tj
+0 -20 Td
+(Regular security updates must be installed within 48 hours.) Tj
+0 -30 Td
+(Data Protection) Tj
+0 -20 Td
+(All sensitive data must be stored in company-approved cloud storage.) Tj
+0 -20 Td
+(Local storage of customer data is prohibited.) Tj
+0 -20 Td
+(Backup must be configured to company servers.) Tj
+0 -30 Td
+(Device Return Policy) Tj
+0 -20 Td
+(MacBooks must be returned immediately upon termination of employment.) Tj
+0 -20 Td
+(Devices must be returned within 24 hours if requested by IT department.) Tj
+0 -20 Td
+(All data must be wiped before return.) Tj
+0 -30 Td
+(Software Installation) Tj
+0 -20 Td
+(Only company-approved software may be installed.) Tj
+0 -20 Td
+(Installing unapproved software is strictly prohibited.) Tj
+0 -20 Td
+(All software installations require IT department approval.) Tj
+ET
+endstream
+endobj
+
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000300 00000 n 
+0000002500 00000 n 
+trailer
+<<
+/Size 6
+/Root 1 0 R
+>>
+startxref
+2600
+%%EOF
